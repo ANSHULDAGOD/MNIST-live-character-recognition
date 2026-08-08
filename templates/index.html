@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Handwritten Digit Recognition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Handwritten Digit Recognition</h1>
+        <p class="subtitle">Draw a digit (0–9) on the canvas below</p>
+
+        <div class="app-layout">
+            <!-- Canvas Area -->
+            <div class="canvas-card">
+                <canvas id="digitCanvas" width="280" height="280"></canvas>
+                <div class="button-group">
+                    <button id="clearBtn" class="btn btn-secondary">Clear Canvas</button>
+                </div>
+            </div>
+
+            <!-- Prediction Results Area -->
+            <div class="result-card">
+                <h2>Prediction</h2>
+                <div class="digit-display" id="predictedDigit">-</div>
+                <div class="confidence-text" id="confidenceText">Confidence: 0%</div>
+                
+                <!-- Digit Probability Breakdown -->
+                <div class="probabilities" id="probabilityBars"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='canvas.js') }}"></script>
+</body>
+</html>
